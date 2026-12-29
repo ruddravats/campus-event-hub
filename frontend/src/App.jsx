@@ -1,12 +1,28 @@
+import { Route, Routes } from 'react-router-dom'
+import Footer from './components/Footer'
+import Navbar from './components/Navbar'
+import Dashboard from './pages/Dashboard'
+import Events from './pages/Events'
+import Home from './pages/Home'
+import Login from './pages/Login'
+
+/**
+ * Root application shell wrapping all page routes with shared Navbar and Footer.
+ */
 function App() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center p-6">
-      <div className="max-w-lg text-center">
-        <h1 className="text-3xl font-bold text-indigo-700">Campus Event Hub</h1>
-        <p className="mt-2 text-slate-600">
-          React, Vite, Tailwind CSS, and React Router configured.
-        </p>
-      </div>
+    <div className="flex min-h-screen flex-col overflow-x-hidden bg-slate-50 text-slate-900">
+      <Navbar />
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/events" element={<Events />} />
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="*" element={<Home />} />
+        </Routes>
+      </main>
+      <Footer />
     </div>
   )
 }
